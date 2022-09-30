@@ -5,6 +5,7 @@ Install the sound library from Sketch -> Import Library... -> Manage Libraries..
 The following sketch is a little simpler, and plays only one sound when the letter 'a' is pressed. The sound file is from [Halloween Sound Effects](https://free-loops.com/halloween-sound-effects.php).
 
 ```py
+
 import processing.sound.*;
 
 SoundFile file;
@@ -29,7 +30,7 @@ void keyPressed() {
 
   switch(key) {
   case 'a':
-    file.play(0.5, 1.0);
+    file.play(1.0, 1.0); // rate, amp
     break;
 
 
