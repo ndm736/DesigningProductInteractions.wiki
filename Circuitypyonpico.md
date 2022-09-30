@@ -7,6 +7,7 @@ Download the Mu editor from [https://codewith.mu/](https://codewith.mu/)
 
 Open Mu is Circuitpython mode and try the following code:  
 
+```py
 import board
 import time
 import digitalio
@@ -44,12 +45,13 @@ while 1:
         built_in_led.value = 0
     lastbutton = some_button.value
     time.sleep(.05) # delay in seconds
+```
 
 For this code, there is:  
-* a button on pin GP1  
-* a potentiometer on pin GP2  
-* a servo on pin GP3  
-* a neopixel on pin GP4  
+* a button on pin GP16  
+* a potentiometer on pin A0  
+* a servo on pin GP17  
+* a neopixel on pin GP14  
 * an LED on pin GP15  
 
 ![](https://github.com/ndm736/DesigningProductInteractions/blob/main/img/pico_pinout.png)
