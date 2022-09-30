@@ -33,7 +33,6 @@ void keyPressed() {
     file.play(1.0, 1.0); // rate, amp
     break;
 
-
     // no valid key was pressed, store that information
   default:
     validKey = false;
