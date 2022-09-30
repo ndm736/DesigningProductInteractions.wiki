@@ -4,7 +4,48 @@ Install the sound library from Sketch -> Import Library... -> Manage Libraries..
 
 The following sketch is a little simpler, and plays only one sound when the letter 'a' is pressed. The sound file is from [Halloween Sound Effects](https://free-loops.com/halloween-sound-effects.php).
 
-``
+`
+import processing.sound.*;
+
+SoundFile file;
+
+// Define a variable to store the randomly generated background color in
+int backgroundColor[] = {255, 255, 255};
+
+void setup() {
+  size(640, 360);
+
+  // Create a Sound renderer and an array of empty soundfiles
+  file = new SoundFile(this, "laugh.wav");
+}
+
+void draw() {
+  background(backgroundColor[0], backgroundColor[1], backgroundColor[2]);
+}
+
+void keyPressed() {
+
+  boolean validKey = true;
+
+  switch(key) {
+  case 'a':
+    file.play(0.5, 1.0);
+    break;
+
+
+    // no valid key was pressed, store that information
+  default:
+    validKey = false;
+  }
+
+  // If a new sample playback was triggered, change the background color
+  if (validKey) {
+    for (int i = 0; i < 3; i++) {
+      backgroundColor[i] = int(random(255));
+    }
+  }
+}
+`
 
 The following sketch plays the same sound when the letter 'a' is pressed, and when 'a' is received over a serial port. The trick is knowing the name of the serial port, a list of available ports is printed when the sketch first runs.  
 
